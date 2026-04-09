@@ -1,0 +1,22 @@
+---
+import { Icon } from 'astro-icon/components';
+---
+
+<header class="py-6 px-8 flex justify-between items-center max-w-7xl mx-auto w-full">
+  <div class="flex items-center">
+    <a href="/">
+      <img src="/logo.png" alt="Skilliaz Logo" class="h-10 w-auto" />
+    </a>
+  </div>
+
+  <nav class="flex items-center gap-6">
+    <a href="https://linkedin.com/company/skilliaz" target="_blank" class="text-skilliaz-black hover:text-skilliaz-blue transition-colors">
+      <Icon name="mdi:linkedin" class="w-7 h-7" />
+      <span class="sr-only">LinkedIn</span>
+    </a>
+    <a href="https://instagram.com/skilliaz.tech" target="_blank" class="text-skilliaz-black hover:text-skilliaz-blue transition-colors">
+      <Icon name="mdi:instagram" class="w-7 h-7" />
+      <span class="sr-only">Instagram</span>
+    </a>
+  </nav>
+</header>

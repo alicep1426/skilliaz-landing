@@ -1,0 +1,66 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { Icon } from 'astro-icon/components';
+---
+
+<Layout title="Skilliaz | Expertos">
+    <section class="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-6">
+        <div class="max-w-md w-full bg-white p-10 rounded-[2rem] shadow-sm border border-gray-100">
+            <h2 class="text-3xl font-bold text-skilliaz-navy mb-2">Hola, Experto</h2>
+            <p class="text-gray-500 mb-8">Déjanos tus datos para avisarte en cuanto abramos las validaciones técnicas.</p>
+
+            <form class="space-y-4">
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1">Nombre Completo</label>
+                <input name="nombre" type="text" required class="w-full p-3 rounded-xl border border-gray-200 focus:border-skilliaz-blue outline-none" placeholder="Tu nombre" />
+            </div>
+
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1">Correo Electrónico</label>
+                <input name="email" type="email" required class="w-full p-3 rounded-xl border border-gray-200 focus:border-skilliaz-blue outline-none" placeholder="correo@ejemplo.com" />
+            </div>
+
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1">WhatsApp / Teléfono</label>
+                <input name="telefono" type="tel" required class="w-full p-3 rounded-xl border border-gray-200 focus:border-skilliaz-blue outline-none" placeholder="+507 0000-0000" />
+            </div>
+
+            <button class="w-full bg-skilliaz-blue text-white py-4 rounded-xl font-bold text-lg hover:bg-skilliaz-navy transition-colors mt-6">
+                Asegurar mi acceso anticipado
+            </button>
+            
+            <p class="text-center text-xs text-gray-400 mt-4">
+                Prometemos no enviar spam, solo noticias del lanzamiento.
+            </p>
+            </form>
+        </div>
+    </section>
+</Layout>
+
+<script>
+  import { supabase } from '../lib/supabase'
+
+  const form = document.querySelector('form');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    // Obtenemos los datos del formulario
+    const formData = new FormData(form);
+    const data = {
+      name: formData.get('nombre'), // Asegúrate que el <input> tenga name="nombre_completo"
+      email: formData.get('email'),
+      phone: formData.get('telefono')
+    };
+
+    const { error } = await supabase
+      .from('waitlist_expertos')
+      .insert([data]);
+
+    if (error) {
+      alert('Hubo un error: ' + error.message);
+    } else {
+      window.location.href = '/gracias';
+    }
+  });
+</script>
